@@ -6,11 +6,11 @@ public class Main {
 
         ShoppingCart cart = new ShoppingCart(new NoDiscount());
 
-        cart.addItem("Laptop", 999.99);
-        cart.addItem("Mouse", 29.99);
-
-        System.out.println("\n--- No Discount ---");
-        cart.checkout();
+//        cart.addItem("Laptop", 999.99);
+//        cart.addItem("Mouse", 29.99);
+//
+//        System.out.println("\n--- No Discount ---");
+//        cart.checkout();
 
         cart.addItem("Laptop", 999.99);
         cart.addItem("Mouse", 29.99);
@@ -21,6 +21,10 @@ public class Main {
         cart.changeDiscount(new PercentageDiscount(0.10));
         double percentageTotal = cart.calculateTotal();
         System.out.println("Pris med 10% rabat: " + percentageTotal);
+
+        cart.changeDiscount(new FixedAmountDiscount(20.00));
+        double fixedAmountTotal = cart.calculateTotal();
+        System.out.println("Pris nedsat med: "  + fixedAmountTotal);
 
         cart.checkout();
 
